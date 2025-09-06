@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/inference_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAFAFA">
+
+    <!-- Botón de ayuda (arriba derecha) -->
+    <Button
+        android:id="@+id/helpButton"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="?"
+        android:textSize="18sp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="8dp"
+        android:backgroundTint="#DDDDDD" />
+
+    <!-- Botón cambiar cámara (arriba izquierda) -->
+    <Button
+        android:id="@+id/switchCameraButton"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="🔄"
+        android:textSize="18sp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:layout_margin="8dp"
+        android:backgroundTint="#DDDDDD" />
+
+    <LinearLayout
+        android:id="@+id/inferenceContent"
+        android:layout_below="@id/helpButton"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="10dp"
+        android:layout_marginTop="4dp">
+
+        <!-- PREVIEW CameraX -->
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="6"
+            app:implementationMode="compatible"
+            app:scaleType="fillCenter" />
+
+        <!-- Resultado de inferencia -->
+        <TextView
+            android:id="@+id/tvInference"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Emoción: --"
+            android:textSize="18sp"
+            android:textColor="#000000"
+            android:background="#AAFFFFFF"
+            android:padding="8dp"
+            android:layout_marginTop="6dp"/>
+
+        <!-- Zona visual adicional (opcional) -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="3"
+            android:fillViewport="true">
+
+            <GridLayout
+                android:id="@+id/emotionGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="1"
+                android:padding="5dp"
+                android:orientation="horizontal" />
+        </ScrollView>
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Volver"
+            android:layout_marginTop="5dp"
+            android:backgroundTint="#AAAAAA"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+</RelativeLayout>

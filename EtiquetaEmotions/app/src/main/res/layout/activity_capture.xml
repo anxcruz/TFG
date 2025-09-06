@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/capture_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAFAFA">
+
+    <!-- Botón de ayuda arriba a la derecha -->
+    <Button
+        android:id="@+id/helpButton"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="?"
+        android:textSize="18sp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="8dp"
+        android:backgroundTint="#DDDDDD" />
+
+    <!-- Botón para girar cámara arriba a la izquierda -->
+    <Button
+        android:id="@+id/switchCameraButton"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="🔄"
+        android:textSize="18sp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:layout_margin="8dp"
+        android:backgroundTint="#DDDDDD" />
+
+
+    <!-- Contenido original sin cambios, envuelto para mantener diseño -->
+    <LinearLayout
+        android:id="@+id/captureContent"
+        android:layout_below="@id/helpButton"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="10dp"
+        android:layout_marginTop="4dp">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="6" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="3"
+            android:fillViewport="true">
+
+            <GridLayout
+                android:id="@+id/emotionGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="1"
+                android:padding="5dp"
+                android:orientation="horizontal" />
+        </ScrollView>
+
+        <Button
+            android:id="@+id/btnBackToMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Volver al menú"
+            android:layout_marginTop="5dp"
+            android:backgroundTint="#AAAAAA"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+</RelativeLayout>
